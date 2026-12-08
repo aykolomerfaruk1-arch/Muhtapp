@@ -1,0 +1,63 @@
+# 🧾 Mükellef Takip
+
+Muhasebe ofisleri için basit, şık ve çevrimdışı çalışan mükellef takip programı.
+Python, Tkinter ve SQLite ile yazılmıştır; ek paket gerektirmez.
+
+## ✨ Özellikler
+
+- **Mükellef bilgileri:** TC / Vergi No, vergi dairesi, telefon, e-posta, mükellefiyet açık-kapalı durumu, açılış ve kapanış tarihi
+- **e-Belge takibi:** e-Fatura ve e-Arşiv mükellefiyeti ile başlangıç tarihleri
+- **Giriş bilgileri:** Kurum bazlı kullanıcı kodu ve parola kayıtları (şifreli saklanır), tek tıkla panoya kopyalama (20 saniye sonra panodan silinir)
+- **Borç takibi:** Vade, ödendi / ödenmedi, geciken borçların vurgulanması, toplam kalan borç
+- **Arama ve filtre:** Ünvan, TC/VKN veya telefonla arama; açık, kapalı, borcu olanlar, e-Fatura, e-Arşiv filtreleri
+- **CSV ile toplu aktarım:** Excel'den kaydedilmiş listeyi içe aktarma (UTF-8 ve Türkçe ANSI desteklenir)
+- **Yedekleme:** Tek tıkla veritabanı yedeği
+
+## 🔐 Güvenlik
+
+- TC / VKN ve tüm giriş bilgileri, **ana parolanızdan** türetilen anahtarla şifrelenir (PBKDF2-HMAC-SHA256, 300.000 tekrar, bütünlük doğrulamalı).
+- Veriler yalnızca sizin bilgisayarınızdaki `mukellef.db` dosyasında tutulur, internete gönderilmez.
+- **Ana parolayı unutursanız kayıtlı şifreler geri getirilemez.** Parolanızı güvenli bir yerde saklayın.
+
+## 🚀 Kullanım
+
+### Hazır .exe ile (Windows)
+
+1. Sağdaki **Releases** bölümünden `MukellefTakip.exe` dosyasını indirin.
+2. Ayrı bir klasöre koyup çalıştırın.
+3. İlk açılışta bir ana parola belirleyin.
+
+Veritabanı (`mukellef.db`) `.exe` ile **aynı klasörde** oluşur. Programı taşırsanız bu dosyayı da birlikte taşıyın.
+Kısayol oluşturarak kullanmanız önerilir.
+
+### Python ile
+
+Python 3.8 veya üzeri yeterlidir (Tkinter ve SQLite Python ile birlikte gelir).
+
+```
+python mukellef_takip.py
+```
+
+## 📥 CSV ile içe aktarma
+
+Programdaki **Liste İçe Aktar (CSV)** düğmesini kullanın. Dosyanın ilk satırı sütun başlıkları olmalıdır:
+
+| Sütun | Açıklama |
+|---|---|
+| `unvan` | Zorunlu |
+| `tur` | Şahıs, Şirket vb. |
+| `vkn` | 10 haneli vergi numarası |
+| `tc` | 11 haneli TC kimlik numarası |
+| `vergi_dairesi` | |
+| `telefon` | |
+| `eposta` | |
+| `durum` | Açık veya Kapalı |
+| `kapanis` | gg.aa.yyyy (yıl yoksa içe aktarırken sorulur) |
+| `notlar` | |
+
+Aynı VKN veya TC'ye sahip kayıtlar atlanır.
+
+
+## ⚠️ Önemli
+
+Bu proje eğitim amaçlı olarak yazılmıştır.
