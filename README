@@ -1,63 +1,199 @@
 # 🧾 Mükellef Takip
 
-Muhasebe ofisleri için basit, şık ve çevrimdışı çalışan mükellef takip programı.
-Python, Tkinter ve SQLite ile yazılmıştır; ek paket gerektirmez.
+Muhasebe ofisleri için basit, tek dosyalık mükellef ve cari hesap takip programı.
+İnternet, kurulum ya da ek kütüphane gerekmez; veriler bilgisayarınızda, tek bir dosyada durur.
 
-## ✨ Özellikler
+---
 
-- **Mükellef bilgileri:** TC / Vergi No, vergi dairesi, telefon, e-posta, mükellefiyet açık-kapalı durumu, açılış ve kapanış tarihi
-- **e-Belge takibi:** e-Fatura ve e-Arşiv mükellefiyeti ile başlangıç tarihleri
-- **Giriş bilgileri:** Kurum bazlı kullanıcı kodu ve parola kayıtları (şifreli saklanır), tek tıkla panoya kopyalama (20 saniye sonra panodan silinir)
-- **Borç takibi:** Vade, ödendi / ödenmedi, geciken borçların vurgulanması, toplam kalan borç
-- **Arama ve filtre:** Ünvan, TC/VKN veya telefonla arama; açık, kapalı, borcu olanlar, e-Fatura, e-Arşiv filtreleri
-- **CSV ile toplu aktarım:** Excel'den kaydedilmiş listeyi içe aktarma (UTF-8 ve Türkçe ANSI desteklenir)
-- **Yedekleme:** Tek tıkla veritabanı yedeği
+## Neler yapar?
 
-## 🔐 Güvenlik
+| Bölüm | Ne işe yarar |
+|---|---|
+| **Mükellef listesi** | Ünvan, TC / vergi no, vergi dairesi, telefon, e-posta, açık / kapalı durumu, açılış ve kapanış tarihi, e-Fatura / e-Arşiv mükellefiyeti ve başlangıç tarihleri. Arama, filtre ve sütuna göre sıralama. |
+| **Giriş bilgileri** | Kurum bazlı (GİB, SGK, e-Devlet vb.) kullanıcı kodu / parola kayıtları. **Şifreli saklanır.** |
+| **Borç / Tahsilat** | Aylık cari hesap: ay ay borç takibi, önceki aydan devreden bakiye, tahsilat girişi, ödendi / ödenmedi işareti, isteğe bağlı dekont. |
+| **Cari ekstre** | Mükellefe verilecek borç / ödeme dökümü; yazdırılır, PDF ya da Excel (CSV) olarak alınır. |
+| **Toplu raporlar** | Mükellef listesi → Excel, borcu olanların özeti → Yazdır / PDF. |
+| **İçe aktar** | CSV listesinden toplu mükellef ekleme. |
+| **Yedek** | Tek tuşla veritabanı yedeği. |
 
-- TC / VKN ve tüm giriş bilgileri, **ana parolanızdan** türetilen anahtarla şifrelenir (PBKDF2-HMAC-SHA256, 300.000 tekrar, bütünlük doğrulamalı).
-- Veriler yalnızca sizin bilgisayarınızdaki `mukellef.db` dosyasında tutulur, internete gönderilmez.
-- **Ana parolayı unutursanız kayıtlı şifreler geri getirilemez.** Parolanızı güvenli bir yerde saklayın.
+---
 
-## 🚀 Kullanım
+## Çalıştırma
 
-### Hazır .exe ile (Windows)
-
-1. Sağdaki **Releases** bölümünden `MukellefTakip.exe` dosyasını indirin.
-2. Ayrı bir klasöre koyup çalıştırın.
-3. İlk açılışta bir ana parola belirleyin.
-
-Veritabanı (`mukellef.db`) `.exe` ile **aynı klasörde** oluşur. Programı taşırsanız bu dosyayı da birlikte taşıyın.
-Kısayol oluşturarak kullanmanız önerilir.
-
-### Python ile
-
-Python 3.8 veya üzeri yeterlidir (Tkinter ve SQLite Python ile birlikte gelir).
+**Gereksinim:** Python 3.8 veya üstü (Tkinter ve SQLite Python ile birlikte gelir, başka paket gerekmez).
 
 ```
 python mukellef_takip.py
 ```
 
-## 📥 CSV ile içe aktarma
+İlk açılışta bir **ana parola** belirlersiniz. Sonraki açılışlarda bu parolayı sorar.
 
-Programdaki **Liste İçe Aktar (CSV)** düğmesini kullanın. Dosyanın ilk satırı sütun başlıkları olmalıdır:
+> ⚠️ **Ana parolayı unutursanız TC / vergi no ve giriş bilgileri kurtarılamaz.** Parolayı güvenli bir yere not edin.
 
-| Sütun | Açıklama |
+Programı kapatmadan bilgisayarın başından kalkacaksanız **🔒 Kilitle** düğmesine (ya da `Ctrl + L`) basın.
+
+
+```
+
+Oluşan dosya `dist\MukellefTakip.exe` olur.
+
+- `MukellefTakip.exe` dosyasını **`mukellef.db` ve `dekontlar` klasörünün bulunduğu klasöre** koyup oradan açın. Program verileri `.exe`'nin yanında arar; başka yerde açarsanız boş bir veritabanıyla başlar.
+- Programı her güncellediğinizde `.exe`'yi yeniden oluşturmanız gerekir.
+- `python` komutu tanınmazsa `py` yazın ya da Python'un tam yolunu kullanın.
+- Çok yeni Python sürümlerinde PyInstaller sorun çıkarabilir; **Python 3.12 / 3.13** önerilir.
+- Windows Defender ilk açılışta uyarı verebilir; PyInstaller ile üretilen kendi `.exe`'lerde sık görülür.
+
+---
+
+## Dosyalar ve klasörler
+
+Hepsi programın (ya da `.exe`'nin) bulunduğu klasörde oluşur:
+
+| Ad | İçerik |
 |---|---|
-| `unvan` | Zorunlu |
-| `tur` | Şahıs, Şirket vb. |
-| `vkn` | 10 haneli vergi numarası |
-| `tc` | 11 haneli TC kimlik numarası |
-| `vergi_dairesi` | |
-| `telefon` | |
-| `eposta` | |
-| `durum` | Açık veya Kapalı |
-| `kapanis` | gg.aa.yyyy (yıl yoksa içe aktarırken sorulur) |
-| `notlar` | |
+| `mukellef.db` | Tüm veriler (SQLite). **Asıl önemli dosya budur.** |
+| `dekontlar\` | Eklediğiniz dekont / makbuz dosyaları (mükellef bazında klasörlenir). |
+| `raporlar\` | Üretilen ekstre ve borç özeti dosyaları. |
+| `mukellef_surum_oncesi_….db` | Program güncellenirken otomatik alınan güvenlik yedeği (aşağıya bakın). |
+| `icon.ico` | Program simgesi (isteğe bağlı). |
 
-Aynı VKN veya TC'ye sahip kayıtlar atlanır.
+---
 
+## Borç / Tahsilat ekranı
 
-## ⚠️ Önemli
+Mükellefi seçip **💰 Borç / Tahsilat** sekmesini açın. Ekran **aylıktır**.
 
-Bu proje eğitim amaçlı olarak yazılmıştır.
+### Mantık
+
+```
+Devreden bakiye  +  Bu ayın borçları  −  Ödenen / tahsilat  =  KALAN BAKİYE
+```
+
+- Üstteki **◀ Aralık 2026 ▶** ile aylar arasında gezinirsiniz, **Bu Ay** bugüne döner. Başka bir mükellefe geçseniz de seçili ay değişmez; böylece tüm mükellefleri aynı ay için art arda gezebilirsiniz.
+- **Devreden bakiye:** Önceki aylardan kalan toplam tutardır, tek satır olarak görünür. Eksi ise fazla ödeme (avans) demektir.
+- Tablodaki **Bakiye** sütunu her satırdan sonraki durumu gösterir; sonuncu satır kalan bakiyedir.
+- Gecikmiş borçlar kırmızı, ödenenler yeşil görünür.
+
+### Borç ekleme
+
+Alttaki formda **Kayıt Türü**'nden borç türünü seçin (KDV, SGK Primi, Muhasebe Ücreti…), tutarı yazın, **Enter**'a basın.
+Vade ve açıklama boş bırakılabilir. Eklenen borç, ekrandaki aya yazılır. Tür kutusu seçili kalır, böylece art arda girebilirsiniz.
+
+**📋 Geçen Ayın Borçlarını Kopyala:** Her ay tekrar eden kalemleri (muhasebe ücreti, SGK vb.) tek tuşla yeni aya taşır. Vade bir ay ileri kayar; o ayda zaten aynı tür ve açıklama varsa atlanır. Tutarı değişenleri satıra tıklayıp güncelleyin.
+
+### Tahsilat ekleme
+
+Aynı formda **Kayıt Türü**'nden **Tahsilat / Alınan Ödeme**'yi seçin, alınan tutarı yazın (isterseniz tarih ve açıklama da), **Ekle**'ye basın.
+
+Açık borç varsa bir pencere açılır ve **alınan paranın hangi borçlara gittiğini** sorar:
+
+- Ödenen borcun kutusunu **işaretleyin** → tutar otomatik dolar (borcun kalanı ya da elinizdeki para kadar).
+- **Kısmi ödeme** için sağdaki tutarı elle değiştirin.
+- Altta canlı özet görünür: *Dağıtılan / Dağıtılmayan*. Tutar fazla yazılırsa uyarı çıkar, Kaydet pasif olur.
+- **⚡ Eskiden yeniye otomatik:** Parayı en eski borçtan başlayarak kendiliğinden dağıtır.
+- **Dağıtmadan kaydet:** Para hiçbir borca bağlanmaz ama bakiyeden düşer.
+- **Vazgeç:** Hiçbir şey kaydedilmez.
+
+Açık borç yoksa pencere çıkmaz, tahsilat doğrudan kaydedilir.
+
+Tabloda tahsilat **tek satır** olarak görünür ve açıklamasında nereye dağıtıldığı yazar. İşaretlenen borçların durumu ilgili ayda **Ödendi** ya da **Kısmi ödendi** olur.
+
+### Ödendi / Ödenmedi düğmeleri
+
+Tahsilat girmeden hızlıca işaretlemek için: borç satırını seçin, **✅ Ödendi**'ye basın (ödeme tarihi kutusu varsayılan olarak bugündür). **↩ Ödenmedi** geri alır.
+
+- Bu düğme borcun kalanını kapatır; ayrı bir tahsilat satırı oluşturmaz.
+- Tahsilatla ödenmiş bir borca **Ödenmedi** derseniz borç tekrar açılır, ama **para silinmez**, serbest tahsilat olarak kalır ve bakiye değişmez.
+
+### Düzenleme ve silme
+
+- Bir satıra tıklayınca form dolar; düzeltip **Güncelle**'ye basın.
+- Borç ile tahsilat birbirine çevrilemez; yanlış girildiyse silip yeniden girin.
+- **Seçili Satırı Sil:** Borcu siler. Tahsilatı silerseniz tutarı bakiyeye geri eklenir ve dağıtıldığı borçlar yeniden açılır.
+- Dağıtılmış bir tahsilatın **tarih ve açıklaması** düzeltilebilir, **tutarı** değiştirilemez (silip yeniden girin).
+
+### Dekont / makbuz (isteğe bağlı)
+
+Hiçbir kayıt için dekont zorunlu değildir. İsterseniz borç ya da tahsilat satırını seçip **Dekont Ekle / Değiştir** diyerek PDF ya da resim ekleyin. Satırda 📎 görünür; **çift tıklayınca** açılır. Dekont kaldırılsa bile dosya `dekontlar` klasöründe kalır.
+
+### Gösterimle ilgili bir not
+
+Hesap, **tarih sırasıyla** tutulur. Kasım'ın borcu Aralık'ta tahsil edilirse Kasım ekranında borç "Ödendi" görünür ama Kasım'ın bakiyesine hâlâ dahildir; para Aralık'ta alındığı için düşüş Aralık satırında görünür. Genel toplam her zaman doğrudur.
+
+---
+
+## Cari ekstre
+
+Mükellefin borç ve ödeme hareketlerini tarih sırasıyla, **yürüyen bakiyeyle** gösterir. **🧾 Cari Ekstre Çıkar** düğmesiyle açılır:
+
+- Ofis adını (ekstre başlığında yazar) ve isteğe bağlı tarih aralığını girin.
+- **🖨 Yazdır / PDF:** Tarayıcıda açılır, oradan yazdırın ya da PDF olarak kaydedin.
+- **📊 Excel (CSV):** Excel'de açılabilen dosya.
+
+---
+
+## Toplu işlemler
+
+**📤 Toplu Liste Al**
+- *Mükellef listesi → Excel (CSV):* Ekrandaki arama / filtreye göre. Parolalar ve giriş bilgileri **asla** dışa aktarılmaz.
+- *Borç özeti → Yazdır / PDF:* Borcu olan tüm mükellefler.
+
+**📥 İçe Aktar** — CSV'den toplu mükellef ekleme. Dosyanın ilk satırı şu başlıklardan oluşmalıdır (sıra önemsiz, gereksiz sütun olabilir):
+
+```
+unvan;tur;tc;vkn;vergi_dairesi;telefon;eposta;durum;kapanis;notlar
+```
+
+- Zorunlu olan tek sütun `unvan`'dır.
+- `tur`: Şahıs, Şirket, Dernek / Vakıf, Diğer (boşsa Şahıs).
+- `durum`: Açık / Kapalı. `kapanis` dolu ise mükellef kapalı sayılır. Yıl yazılmamışsa (örn. 31.03) hangi yıl olacağı sorulur.
+- Ayraç `;` veya `,`, kodlama UTF-8 veya Excel'in Türkçe ANSI kaydı olabilir.
+- **Aynı vergi no ya da TC zaten kayıtlıysa o satır atlanır**, aynı dosyayı iki kez vermek çift kayıt oluşturmaz.
+- TC ve vergi numaralarında baştaki sıfırlar kaybolmasın diye dosyayı Excel'de açıp kaydetmeyin.
+
+---
+
+## Yedekleme
+
+**💾 Yedek Al** veritabanının kopyasını kaydeder. Dekont dosyaları ayrı klasörde durduğu için yedeğe **`dekontlar` klasörünü de kopyalayın**. Düzenli aralıklarla (örneğin haftalık) yedek almanız önerilir; `mukellef.db` kaybolursa veri kurtarılamaz.
+
+---
+
+## Güvenlik
+
+- TC / vergi no ve tüm giriş bilgileri (kullanıcı kodu, parola, ek bilgi) ana parolanızdan türetilen anahtarla **şifrelenerek** saklanır (PBKDF2-SHA256, 300.000 tur; her kayıt kendi rastgele değeriyle şifrelenir ve doğrulama imzası taşır).
+- Ana parola hiçbir yerde saklanmaz; yalnızca doğru olup olmadığını denetleyen bir kontrol değeri tutulur.
+- Dışa aktarılan listelerde parola ve giriş bilgisi yer almaz.
+- **Dekont dosyaları ve borç / tahsilat tutarları şifrelenmez**, düz dosya ve veritabanı kaydı olarak durur. Bilgisayarınızı da parola ile koruyun.
+- **🔑 Parola Değiştir** ile ana parolayı değiştirebilirsiniz; tüm şifreli kayıtlar yeni parolayla yeniden şifrelenir.
+
+---
+
+## Eski sürümden geçiş
+
+Program, eski bir `mukellef.db` ile açıldığında veritabanını yeni yapıya **kendisi** çevirir. Bunu yapmadan önce klasöre `mukellef_surum_oncesi_TARİH.db` adıyla **tam bir yedek** alır; yedek alınamazsa hiçbir değişiklik yapmaz.
+
+- Mevcut borçlar, borç tarihlerinin ayına yerleşir (örn. 12.11.2026 tarihli borç → Kasım 2026).
+- Eski sürümlerdeki ödemeler, dekontlar ve "genel ödemeler" korunur; genel ödemeler tahsilat satırı olarak görünür.
+- Eskiden borca bağlı tutulan dekontlar ilgili borç satırına taşınır (birden fazlaysa en yenisi görünür, diğer dosyalar klasörde durur).
+- Toplam bakiyeler ve cari ekstre değişmez.
+
+Yeni sürümle açılan bir veritabanı eski sürümle tekrar açılmamalıdır; geri dönmek gerekirse `…_surum_oncesi_….db` yedeğini `mukellef.db` adıyla kullanın.
+
+---
+
+## Sorun giderme
+
+| Sorun | Çözüm |
+|---|---|
+| `.exe` açılıyor ama mükellefler yok | `.exe` farklı bir klasörde. `mukellef.db`'nin olduğu klasöre taşıyın. |
+| `python` komutu "Python was not found" diyor | Microsoft Store kısayoluna takılıyor. `py` deneyin ya da Python'un tam yolunu yazın. |
+| PyInstaller kurulmuyor / derlenmiyor | Python 3.12 veya 3.13 kurun (kurulumda *Add python.exe to PATH* kutusunu işaretleyin). |
+| Parolamı unuttum | Şifreli alanlar (TC, vergi no, giriş bilgileri) kurtarılamaz. Önceki bir yedek varsa o kullanılabilir. |
+| Bir tahsilatı yanlış girdim | Satırı seçip **Seçili Satırı Sil**; ilgili borçlar yeniden açılır. Sonra doğru tutarla yeniden girin. |
+| Borç ekranında yanlış ay görünüyor | Üstteki **Bu Ay** düğmesine basın ya da ◀ ▶ ile ayı değiştirin. |
+
+---
+
+*Mükellef Takip, bir muhasebe ya da hukuk yazılımı yerine geçmez; ofis içi takip ve hatırlatma aracıdır. Resmî beyan ve tahakkuk bilgileri için ilgili kurum sistemlerini esas alın.*
