@@ -19,30 +19,11 @@ Muhasebe ofisleri için basit, tek dosyalık mükellef ve cari hesap takip progr
 
 ---
 
-## Çalıştırma
-
-**Gereksinim:** Python 3.8 veya üstü (Tkinter ve SQLite Python ile birlikte gelir, başka paket gerekmez).
-
-```
-python mukellef_takip.py
-```
-
 İlk açılışta bir **ana parola** belirlersiniz. Sonraki açılışlarda bu parolayı sorar.
 
 > ⚠️ **Ana parolayı unutursanız TC / vergi no ve giriş bilgileri kurtarılamaz.** Parolayı güvenli bir yere not edin.
 
 Programı kapatmadan bilgisayarın başından kalkacaksanız **🔒 Kilitle** düğmesine (ya da `Ctrl + L`) basın.
-
-
-```
-
-Oluşan dosya `dist\MukellefTakip.exe` olur.
-
-- `MukellefTakip.exe` dosyasını **`mukellef.db` ve `dekontlar` klasörünün bulunduğu klasöre** koyup oradan açın. Program verileri `.exe`'nin yanında arar; başka yerde açarsanız boş bir veritabanıyla başlar.
-- Programı her güncellediğinizde `.exe`'yi yeniden oluşturmanız gerekir.
-- `python` komutu tanınmazsa `py` yazın ya da Python'un tam yolunu kullanın.
-- Çok yeni Python sürümlerinde PyInstaller sorun çıkarabilir; **Python 3.12 / 3.13** önerilir.
-- Windows Defender ilk açılışta uyarı verebilir; PyInstaller ile üretilen kendi `.exe`'lerde sık görülür.
 
 ---
 
