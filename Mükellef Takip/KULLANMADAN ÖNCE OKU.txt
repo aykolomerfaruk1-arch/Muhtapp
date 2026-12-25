@@ -1,0 +1,52 @@
+KULLANMADAN ÖNCE OKU
+=============================================================
+
+1) KLASÖR DÜZENİ
+   - Uygulama (MukellefTakip.exe) ve verileri aynı klasörde durur.
+   - Uygulama ilk çalıştığında kendi yanında şu dosya/klasörleri oluşturur:
+       mukellef.db  : Tüm kayıtlarınız (mükellefler, giriş bilgileri, borç ve ödemeler)
+       dekontlar    : Eklediğiniz dekont dosyaları (mükellef numarasına göre alt klasörler)
+       raporlar     : Çıkardığınız cari ekstre, borç özeti ve toplu liste dosyaları
+   - Uygulamayı başka bir klasöre taşırsanız bu dosya ve klasörleri de
+     birlikte taşıyın. Aksi halde uygulama boş bir veritabanı ile açılır.
+   - Uygulama "Program Files" gibi yazılamayan bir klasördeyse veriler
+     otomatik olarak  %APPDATA%\MukellefTakip  klasörüne yazılır.
+
+2) MASAÜSTÜ KISAYOLU
+   - Uygulamayı klasöründen çıkarmayın.
+   - Masaüstüne çıkarmak için uygulamaya sağ tıklayıp kısayol oluşturun
+     ve kısayolu masaüstüne taşıyın.
+
+3) YENİ SÜRÜME GEÇİŞ
+   - Eski uygulamayı (.exe) silin.
+   - Yeni sürümü eski uygulamanın bulunduğu klasöre koyun.
+   - mukellef.db ve dekontlar klasörüne dokunmazsanız verileriniz korunur.
+   - Eski sürümden gelen veritabanı otomatik olarak yeni yapıya çevrilir.
+     Çevirmeden önce uygulama kendiliğinden bir yedek alır:
+       mukellef_surum_oncesi_YYYYAAGG_SSDDSS.db
+     Her şey yolundaysa bu yedeği daha sonra silebilirsiniz.
+
+4) VERİTABANI DOSYASI
+   - mukellef.db : Tüm verileriniz tek dosyada durur.
+   - TC kimlik / vergi numarası, kullanıcı kodları ve parolalar bu dosyada
+     şifreli saklanır. Dosya birine geçse bile ana parola olmadan okunamaz.
+   - Bu dosya uygulama ile aynı klasörde olduğu sürece verilerinize
+     rahatlıkla ulaşabilirsiniz.
+
+5) YEDEKLEME
+   - Üst bölümdeki yedek düğmesiyle veritabanının kopyasını alabilirsiniz.
+   - Dekont dosyaları veritabanının içinde değil, "dekontlar" klasöründedir.
+     Yedeklerken mukellef.db ile birlikte dekontlar klasörünü de kopyalayın.
+
+6) RAPORLAR VE LİSTELER
+   - Cari ekstre ve borç özeti tarayıcıda açılır; "PDF olarak kaydet"
+     düğmesiyle PDF'e çevirebilir veya yazdırabilirsiniz.
+   - Toplu mükellef listesi Excel'de açılabilen CSV dosyasıdır.
+     Güvenlik için listeye parola ve kullanıcı kodları ASLA yazılmaz.
+   - Ana ekrandaki "Toplam Kalan Borç" tutarını göz simgesiyle gizleyebilirsiniz.
+
+7) ÖNEMLİ UYARILAR
+   - Ana parolanızı unutursanız verileriniz kurtarılamaz. Parolayı
+     güvenli bir yere not edin.
+   - mukellef.db dosyasını ve dekontlar klasörünü düzenli olarak yedekleyin.
+   - Bu dosyaları ve ana parolanızı başkalarıyla paylaşmayın.
